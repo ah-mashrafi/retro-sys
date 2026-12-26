@@ -1,0 +1,137 @@
+
+/* ==========================================
+   ✦ RETRO POP — ROFI THEME ✦
+   90s Arcade • Memphis • Synthwave
+   ========================================== */
+
+* {
+    bg:             #211A38;
+    bg-alt:         #30244D;
+    bg-selected:    #45326B;
+    bg-hover:       #392B59;
+
+    border-color:   #7355A8;
+
+    text-primary:   #FFF4D6;
+    text-secondary: #D8C7F5;
+    text-muted:     #A18BBE;
+
+    pink:           #FF6FAE;
+    cyan:           #55E6E0;
+    yellow:         #FFE66D;
+    orange:         #FF9F59;
+    green:          #9CF58A;
+    purple:         #B99AFF;
+
+    background-color: transparent;
+    text-color: @text-primary;
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    width: 640px;
+    border: 2px;
+    border-color: @pink;
+    border-radius: 16px;
+    padding: 22px;
+    background-color: @bg;
+}
+
+mainbox {
+    spacing: 16px;
+    background-color: transparent;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding: 15px;
+    spacing: 12px;
+    border: 2px;
+    border-color: @cyan;
+    border-radius: 10px;
+    background-color: @bg-alt;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @pink;
+    background-color: transparent;
+}
+
+entry {
+    text-color: @yellow;
+    background-color: transparent;
+    placeholder: "✦ FIND SOMETHING COOL...";
+    placeholder-color: @text-muted;
+}
+
+listview {
+    columns: 1;
+    lines: 8;
+    spacing: 5px;
+    fixed-height: true;
+    background-color: transparent;
+}
+
+element {
+    padding: 12px 15px;
+    spacing: 12px;
+    border-radius: 8px;
+    background-color: transparent;
+    text-color: @text-secondary;
+}
+
+element normal {
+    background-color: transparent;
+}
+
+element alternate {
+    background-color: @bg-alt;
+}
+
+element selected {
+    background-color: @bg-selected;
+    text-color: @yellow;
+    border: 1px;
+    border-color: @cyan;
+}
+
+element urgent {
+    text-color: @pink;
+}
+
+element active {
+    text-color: @green;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    highlight: bold;
+}
+
+element-icon {
+    size: 24px;
+    background-color: transparent;
+}
+
+message {
+    padding: 12px;
+    border: 1px;
+    border-color: @purple;
+    border-radius: 8px;
+    background-color: @bg-alt;
+    text-color: @cyan;
+}
+
+textbox {
+    background-color: transparent;
+    text-color: @yellow;
+}
+
+scrollbar {
+    handle-width: 4px;
+    handle-color: @pink;
+    background-color: transparent;
+    border: 0px;
+}
