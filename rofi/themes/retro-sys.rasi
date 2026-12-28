@@ -1,137 +1,211 @@
 
-/* ==========================================
-   ✦ RETRO POP — ROFI THEME ✦
-   90s Arcade • Memphis • Synthwave
-   ========================================== */
+/* ==========================================================
+   RETRO-SYS | MIDNIGHT GLASS
+   Rofi 2.x — Catppuccin-inspired custom theme
+   ========================================================== */
+
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    display-drun: "Apps";
+    display-run: "Run";
+    display-window: "Windows";
+
+    drun-display-format: "{name}";
+    disable-history: false;
+    hover-select: false;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
+
+    terminal: "kitty";
+    steal-focus: true;
+}
+
+/* -------------------- PALETTE -------------------- */
 
 * {
-    bg:             #211A38;
-    bg-alt:         #30244D;
-    bg-selected:    #45326B;
-    bg-hover:       #392B59;
+    bg:              #181825eF;
+    bg-alt:          #242438eF;
+    bg-selected:     #45405aF2;
 
-    border-color:   #7355A8;
+    fg:              #cdd6f4;
+    fg-muted:        #9399b2;
 
-    text-primary:   #FFF4D6;
-    text-secondary: #D8C7F5;
-    text-muted:     #A18BBE;
+    accent:          #cba6f7;
+    blue:            #89b4fa;
+    teal:            #94e2d5;
+    pink:            #f5c2e7;
 
-    pink:           #FF6FAE;
-    cyan:           #55E6E0;
-    yellow:         #FFE66D;
-    orange:         #FF9F59;
-    green:          #9CF58A;
-    purple:         #B99AFF;
+    border-color:    #b4befe99;
 
     background-color: transparent;
-    text-color: @text-primary;
+    text-color: @fg;
+
     font: "JetBrainsMono Nerd Font 11";
 }
 
+/* -------------------- WINDOW -------------------- */
+
 window {
-    width: 640px;
-    border: 2px;
-    border-color: @pink;
-    border-radius: 16px;
-    padding: 22px;
+    width: 40%;
+    location: center;
+    anchor: center;
+
     background-color: @bg;
+
+    border: 2px;
+    border-color: @border-color;
+    border-radius: 18px;
+
+    padding: 18px;
 }
+
+/* -------------------- MAIN LAYOUT -------------------- */
 
 mainbox {
-    spacing: 16px;
     background-color: transparent;
-    children: [ inputbar, listview ];
+    children: [ inputbar, message, listview ];
+    spacing: 16px;
 }
 
+message {
+    background-color: transparent;
+    padding: 0px;
+}
+
+textbox {
+    background-color: transparent;
+    text-color: @fg-muted;
+    vertical-align: 0.5;
+}
+
+/* -------------------- SEARCH BAR -------------------- */
+
 inputbar {
-    padding: 15px;
-    spacing: 12px;
-    border: 2px;
-    border-color: @cyan;
-    border-radius: 10px;
     background-color: @bg-alt;
+
+    border: 1px;
+    border-color: #45405a;
+    border-radius: 12px;
+
+    padding: 13px 16px;
+    spacing: 12px;
+
     children: [ prompt, entry ];
 }
 
 prompt {
-    text-color: @pink;
     background-color: transparent;
+    text-color: @accent;
+    font: "JetBrainsMono Nerd Font Bold 12";
+    vertical-align: 0.5;
 }
 
 entry {
-    text-color: @yellow;
     background-color: transparent;
-    placeholder: "✦ FIND SOMETHING COOL...";
-    placeholder-color: @text-muted;
+    text-color: @fg;
+    placeholder-color: @fg-muted;
+    cursor: text;
+    vertical-align: 0.5;
 }
+
+/* -------------------- APPLICATION LIST -------------------- */
 
 listview {
+    background-color: transparent;
+
     columns: 1;
     lines: 8;
-    spacing: 5px;
+
     fixed-height: true;
-    background-color: transparent;
+    cycle: true;
+    dynamic: true;
+
+    scrollbar: false;
+    spacing: 5px;
+    layout: vertical;
 }
+
+/* -------------------- APPLICATION ELEMENTS -------------------- */
 
 element {
-    padding: 12px 15px;
+    background-color: transparent;
+
+    text-color: @fg;
+
+    border-radius: 10px;
+    padding: 10px 12px;
+
     spacing: 12px;
-    border-radius: 8px;
+}
+
+element normal.normal {
     background-color: transparent;
-    text-color: @text-secondary;
+    text-color: @fg;
 }
 
-element normal {
-    background-color: transparent;
+element alternate.normal {
+    background-color: #24243855;
+    text-color: @fg;
 }
 
-element alternate {
-    background-color: @bg-alt;
-}
-
-element selected {
+element selected.normal {
     background-color: @bg-selected;
-    text-color: @yellow;
+    text-color: @fg;
     border: 1px;
-    border-color: @cyan;
+    border-color: #cba6f766;
 }
 
-element urgent {
-    text-color: @pink;
-}
-
-element active {
-    text-color: @green;
+element-icon {
+    background-color: transparent;
+    size: 28px;
+    cursor: inherit;
 }
 
 element-text {
     background-color: transparent;
     text-color: inherit;
-    highlight: bold;
+    highlight: bold underline;
+    vertical-align: 0.5;
 }
 
-element-icon {
-    size: 24px;
-    background-color: transparent;
+/* -------------------- HIGHLIGHTS -------------------- */
+
+element-text selected {
+    text-color: @pink;
 }
 
-message {
-    padding: 12px;
-    border: 1px;
-    border-color: @purple;
-    border-radius: 8px;
-    background-color: @bg-alt;
-    text-color: @cyan;
+element-text normal {
+    text-color: @fg;
 }
 
-textbox {
-    background-color: transparent;
-    text-color: @yellow;
-}
+/* -------------------- SCROLLBAR -------------------- */
 
 scrollbar {
     handle-width: 4px;
-    handle-color: @pink;
-    background-color: transparent;
     border: 0px;
+    handle-color: @accent;
+    background-color: transparent;
+}
+
+/* -------------------- MODES / PROMPT -------------------- */
+
+mode-switcher {
+    background-color: transparent;
+    spacing: 8px;
+}
+
+button {
+    background-color: @bg-alt;
+    text-color: @fg-muted;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+button selected {
+    background-color: @bg-selected;
+    text-color: @accent;
 }

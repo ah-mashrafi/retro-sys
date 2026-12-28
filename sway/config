@@ -1,0 +1,301 @@
+# ╭──────────────────────────────────────────────────────────────╮
+# │                          RETRO-SYS                           │
+# │                Sway 1.12 — Catppuccin Mocha                  │
+# │                    Lenovo IdeaPad Slim 3                     │
+# ╰──────────────────────────────────────────────────────────────╯
+
+
+# ────────────────────────────────────────────────────────────────
+# 01. Variables
+# ────────────────────────────────────────────────────────────────
+
+set $mod Mod4
+
+set $left h
+set $down j
+set $up k
+set $right l
+
+set $term kitty
+set $menu rofi -show drun -theme ~/.config/rofi/themes/retro-sys.rasi
+set $lock swaylock -f -c 1e1e2e
+set $wallpaper "$HOME/Pictures/wallpapers/wallpaper-001.jpg"
+set $shotdir "$HOME/Pictures/Screenshots"
+
+# Catppuccin Mocha
+set $base     #1e1e2e
+set $surface0 #313244
+set $surface1 #45475a
+set $text     #cdd6f4
+set $subtext  #a6adc8
+set $blue     #89b4fa
+set $red      #f38ba8
+set $rose     #f5e0dc
+
+
+# ────────────────────────────────────────────────────────────────
+# 02. Input
+# ────────────────────────────────────────────────────────────────
+
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+    dwt enabled
+    middle_emulation enabled
+}
+
+
+# ────────────────────────────────────────────────────────────────
+# 03. Applications & Session
+# ────────────────────────────────────────────────────────────────
+
+floating_modifier $mod normal
+
+bindsym $mod+Return exec $term
+bindsym $mod+d exec $menu
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+c reload
+bindsym $mod+Escape exec $lock
+
+bindsym $mod+Shift+e exec swaynag -t warning \
+    -m 'Exit Sway and end your session?' \
+    -B 'Yes, exit' 'swaymsg exit'
+
+
+# ────────────────────────────────────────────────────────────────
+# 04. Window Navigation
+# ────────────────────────────────────────────────────────────────
+
+# Focus
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Move windows
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+
+# ────────────────────────────────────────────────────────────────
+# 05. Workspaces
+# ────────────────────────────────────────────────────────────────
+
+# Pressing the current workspace number jumps back to the last one
+workspace_auto_back_and_forth yes
+bindsym $mod+Tab workspace back_and_forth
+
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+# Three-finger swipe between workspaces
+bindgesture swipe:3:right workspace prev
+bindgesture swipe:3:left workspace next
+
+
+# ────────────────────────────────────────────────────────────────
+# 06. Window Layout
+# ────────────────────────────────────────────────────────────────
+
+bindsym $mod+b splith
+bindsym $mod+v splitv
+
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+
+
+# ────────────────────────────────────────────────────────────────
+# 07. Scratchpad
+# ────────────────────────────────────────────────────────────────
+
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+
+# ────────────────────────────────────────────────────────────────
+# 08. Resize Mode
+# ────────────────────────────────────────────────────────────────
+
+mode "resize" {
+    bindsym $left resize shrink width 20px
+    bindsym $down resize grow height 20px
+    bindsym $up resize shrink height 20px
+    bindsym $right resize grow width 20px
+
+    bindsym Left resize shrink width 20px
+    bindsym Down resize grow height 20px
+    bindsym Up resize shrink height 20px
+    bindsym Right resize grow width 20px
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+
+# ────────────────────────────────────────────────────────────────
+# 09. Hardware Controls
+# ────────────────────────────────────────────────────────────────
+
+# Audio
+bindsym --locked XF86AudioRaiseVolume exec pamixer -i 5
+bindsym --locked XF86AudioLowerVolume exec pamixer -d 5
+bindsym --locked XF86AudioMute exec pamixer -t
+bindsym --locked XF86AudioMicMute exec pamixer --default-source -t
+
+# Media
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioPause exec playerctl play-pause
+bindsym --locked XF86AudioPrev exec playerctl previous
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioStop exec playerctl stop
+
+# Brightness (never drops to fully black)
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set +5%
+bindsym --locked XF86MonBrightnessDown exec brightnessctl -n set 5%-
+
+
+# ────────────────────────────────────────────────────────────────
+# 10. Screenshots (saved and copied)
+# ────────────────────────────────────────────────────────────────
+
+# Full screen
+bindsym Print exec sh -c 'mkdir -p $shotdir && grim - | tee $shotdir/$(date +%F_%H-%M-%S).png | wl-copy'
+
+# Selected region
+bindsym $mod+Shift+s exec sh -c 'area=$(slurp) && mkdir -p $shotdir && grim -g "$area" - | tee $shotdir/$(date +%F_%H-%M-%S).png | wl-copy'
+
+
+# Wallpapers: Mod+Ctrl+1..5 picks one, Mod+Shift+W picks at random
+bindsym $mod+Ctrl+1 exec awww img "$HOME/Pictures/wallpapers/wallpaper-001.jpg" --transition-type fade
+bindsym $mod+Ctrl+2 exec awww img "$HOME/Pictures/wallpapers/wallpaper-002.jpg" --transition-type fade
+bindsym $mod+Ctrl+3 exec awww img "$HOME/Pictures/wallpapers/wallpaper-003.jpg" --transition-type fade
+bindsym $mod+Ctrl+4 exec awww img "$HOME/Pictures/wallpapers/wallpaper-004.jpg" --transition-type fade
+bindsym $mod+Ctrl+5 exec awww img "$HOME/Pictures/wallpapers/wallpaper-005.jpg" --transition-type fade
+bindsym $mod+Ctrl+6 exec awww img "$HOME/Pictures/wallpapers/wallpaper-006.jpg" --transition-type fade
+bindsym $mod+Ctrl+7 exec awww img "$HOME/Pictures/wallpapers/wallpaper-007.jpg" --transition-type fade
+bindsym $mod+Ctrl+8 exec awww img "$HOME/Pictures/wallpapers/wallpaper-008.png" --transition-type fade
+bindsym $mod+Ctrl+9 exec awww img "$HOME/Pictures/wallpapers/wallpaper-009.png" --transition-type fade
+bindsym $mod+Shift+w exec sh -c 'awww img "$(shuf -n 1 -e "$HOME"/Pictures/wallpapers/wallpaper-*.jpg)" --transition-type fade'
+
+
+# ────────────────────────────────────────────────────────────────
+# 11. Appearance
+# ────────────────────────────────────────────────────────────────
+
+font pango:JetBrainsMono Nerd Font 12
+
+gaps inner 8
+gaps outer 4
+smart_borders on
+
+default_border pixel 2
+default_floating_border pixel 2
+
+# class                  border    background text     indicator child_border
+client.focused          $blue     $blue      $base    $rose     $blue
+client.focused_inactive $surface1 $surface0  $text    $surface1 $surface0
+client.unfocused        $surface0 $base      $subtext $surface0 $surface0
+client.urgent           $red      $red       $base    $red      $red
+
+
+# ────────────────────────────────────────────────────────────────
+# 12. Status Bar
+# ────────────────────────────────────────────────────────────────
+
+bar {
+    swaybar_command waybar
+}
+
+
+# ────────────────────────────────────────────────────────────────
+# 13. Autostart
+# ────────────────────────────────────────────────────────────────
+
+# Notifications
+exec mako
+
+# Lock after 5 min, screen off after 10, lock before sleep
+exec swayidle -w \
+    timeout 300 '$lock' \
+    timeout 600 'swaymsg "output * power off"' \
+    resume 'swaymsg "output * power on"' \
+    before-sleep '$lock'
+
+# Wallpaper daemon, then apply once it is ready
+exec sh -c 'pgrep -x awww-daemon >/dev/null || awww-daemon'
+exec_always sh -c 'for i in $(seq 50); do awww query >/dev/null 2>&1 && break; sleep 0.1; done; awww img $wallpaper --transition-type fade --transition-duration 1.2'
+
+# Optional (install first, then uncomment)
+# exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+# exec nm-applet --indicator
+# exec blueman-applet
+
+
+# ────────────────────────────────────────────────────────────────
+# 14. Window Rules
+# ────────────────────────────────────────────────────────────────
+
+for_window [app_id="gsimplecal"] floating enable, border none, move position 860 px 8 px
+
+for_window [app_id="pavucontrol|org.pulseaudio.pavucontrol"] floating enable
+for_window [app_id="org.gnome.Calculator"] floating enable
+for_window [title="^Picture-in-Picture$"] floating enable, sticky enable
+
+# Don't lock or blank the screen while a window is fullscreen
+for_window [app_id=".*"] inhibit_idle fullscreen
+for_window [class=".*"] inhibit_idle fullscreen
+
+
+# ────────────────────────────────────────────────────────────────
+# 15. Output Configuration
+# ────────────────────────────────────────────────────────────────
+
+output eDP-1 scale 1
+
+
+# ────────────────────────────────────────────────────────────────
+# 16. System Configuration Overrides
+# ────────────────────────────────────────────────────────────────
+
+include /etc/sway/config.d/*
+
+# End of retro-sys configuration
